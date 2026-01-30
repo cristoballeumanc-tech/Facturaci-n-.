@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LiftStep • Cotizaciones</title>
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+    :root{
+      --blue:#1f6fae;
+      --blue2:#2b7fc2;
+      --bg:#eef5fb;
+      --card:#ffffff;
+      --line:#d7e3ef;
+      --text:#0f172a;
+      --muted:#64748b;
+      --shadow:0 10px 25px rgba(15,23,42,.08);
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    .topbar{
+      background:linear-gradient(0deg,var(--blue),var(--blue2));
+      color:#fff;
+      padding:10px 14px;
+      display:flex; align-items:center; gap:12px;
+      position:sticky; top:0; z-index:10;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; min-width:240px;
+    }
+    .brand img{height:32px; width:auto; background:#fff; border-radius:6px; padding:2px}
+    .brand .title{font-weight:700; letter-spacing:.2px}
+    .pillrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center; flex:1}
+    .pill{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      padding:6px 10px; border-radius:999px;
+      font-size:12px; white-space:nowrap;
+    }
+    .top-actions{display:flex; align-items:center; gap:8px}
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow:0 1px 0 rgba(15,23,42,.04);
+      user-select:none;
+    }
+    .btn.primary{background:#0b5ea9; border-color:#0b5ea9; color:#fff}
+    .btn.ghost{background:transparent; border-color:rgba(255,255,255,.35); color:#fff}
+    .btn:active{transform:translateY(1px)}
+    .btn[disabled]{opacity:.55; cursor:not-allowed; transform:none}
+    .container{max-width:1180px; margin:14px auto; padding:0 14px}
+    .toolbar{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      background:#e3edf7; border:1px solid var(--line);
+      border-radius:12px; padding:10px;
+    }
+    .toolbar .left{display:flex; gap:8px; align-items:center; flex:1}
+    .toolbar .right{display:flex; gap:8px; align-items:center}
+    .tag{
+      background:#fff3e0;
+      border:1px solid #f0d9b7;
+      color:#8a5200;
+      padding:7px 10px;
+      border-radius:10px;
+      display:flex; gap:10px; align-items:center;
+      flex-wrap:wrap;
+      box-shadow:0 1px 0 rgba(15,23,42,.04);
+      flex:1;
+    }
+    .tag strong{font-weight:800}
+    .smallpill{
+      background:#fff; border:1px solid var(--line);
+      padding:4px 8px; border-radius:999px; font-size:12px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card-header{
+      background:linear-gradient(0deg,#1f6fae,#2b7fc2);
+      color:#fff;
+      padding:10px 12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:700;
+    }
+    .card-header .sub{font-weight:600; font-size:12px; opacity:.9}
+    .card-body{padding:12px}
+    .formgrid{
+      display:grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap:12px;
+      align-items:start;
+    }
+    .col{display:grid; gap:8px}
+    .row{
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap:8px; align-items:center;
+    }
+    .row label{color:#0b2b4a; font-weight:600; font-size:12px}
+    .input, .select, .textarea{
+      width:100%;
+      border:1px solid var(--line);
+      background:#f8fbff;
+      border-radius:8px;
+      padding:8px 10px;
+      outline:none;
+    }
+    .input:focus,.select:focus,.textarea:focus{border-color:#8bbce8; box-shadow:0 0 0 3px rgba(139,188,232,.25)}
+    .textarea{min-height:74px; resize:vertical}
+    .inline{
+      display:flex; gap:8px; align-items:center;
+    }
+    .iconbtn{
+      width:34px; height:34px; border-radius:8px;
+      border:1px solid var(--line); background:#fff;
+      cursor:pointer; display:grid; place-items:center;
+    }
+    .hint{
+      background:#fff7ed;
+      border:1px solid #f4d2aa;
+      color:#8a5200;
+      border-radius:10px;
+      padding:10px;
+      font-size:12px;
+    }
+    .rightbox{
+      border:1px dashed rgba(255,255,255,.0);
+      display:grid;
+      gap:10px;
+      align-content:start;
+      justify-items:end;
+    }
+    .actionsbox{
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .totals-float{
+      display:flex;
+      justify-content:flex-end;
+      margin-top:10px;
+    }
+    .totals{
+      width:320px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      overflow:hidden;
+      background:#f3f8ff;
+    }
+    .totals .t-head{padding:10px 12px; font-weight:800; color:#0b2b4a; background:#e6f1ff; border-bottom:1px solid var(--line)}
+    .totals .t-body{padding:10px 12px; display:grid; gap:8px}
+    .t-row{display:flex; justify-content:space-between; gap:10px; font-size:13px}
+    .t-row strong{font-weight:900}
+    .hr{height:1px; background:var(--line); margin:6px 0}
+    .muted{color:var(--muted)}
+    .badge{font-size:12px; background:#eaf2ff; color:#0b5ea9; border:1px solid #cfe3ff; padding:4px 8px; border-radius:999px; font-weight:700}
+
+    /* Detalle */
+    .detail-head{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr .9fr .7fr auto;
+      gap:8px;
+      align-items:center;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      background:#f6fbff;
+    }
+    .detail-head .input{background:#fff}
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+    }
+    .table th,.table td{border-bottom:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top}
+    .table th{background:#f2f7ff; color:#0b2b4a; font-weight:800}
+    .table td.num,.table th.num{text-align:right}
+    .table td.actions{white-space:nowrap; width:110px}
+    .mini{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:8px;
+      padding:6px 8px;
+      cursor:pointer;
+      font-size:12px;
+    }
+    .mini.primary{background:#0b5ea9; color:#fff; border-color:#0b5ea9}
+    .mini.danger{background:#fff; color:#b42318; border-color:#f0b4ae}
+    .mini:active{transform:translateY(1px)}
+    .empty{
+      padding:14px 12px;
+      color:var(--muted);
+    }
+
+    /* Tabs */
+    .view{display:none}
+    .view.active{display:block}
+
+    /* Modal */
+    .overlay{
+      position:fixed; inset:0;
+      background:rgba(2,6,23,.72);
+      display:none;
+      z-index:50;
+      padding:18px;
+    }
+    .overlay.show{display:block}
+    .modal{
+      max-width:860px;
+      margin:0 auto;
+      background:#fff;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.1);
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,.35);
+    }
+    .modalbar{
+      background:#0b1324;
+      color:#fff;
+      padding:10px 12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .modalbar .left{display:flex; align-items:center; gap:10px}
+    .modalbar .left strong{font-weight:900}
+    .paper-wrap{
+      padding:18px;
+      background:#0b1324;
+      display:flex; justify-content:center;
+      overflow:auto;
+      max-height:calc(100vh - 90px);
+    }
+    .paper{
+      width:816px; /* Letter 8.5in * 96 = 816 */
+      min-height:1056px; /* 11in * 96 */
+      background:#fff;
+      border-radius:10px;
+      box-shadow:0 12px 40px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .paper-inner{padding:24px; position:relative; min-height:1056px; padding-bottom:170px}
+    .paper-top{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+      padding-bottom:10px; border-bottom:2px solid #e5e7eb;
+    }
+
+    .paper-docbox{
+      border:4px solid #0f172a;
+      border-radius:6px;
+      padding:10px 14px;
+      min-width:260px;
+      text-align:center;
+    }
+    .paper-docbox-rut{font-weight:900; font-size:14px; margin-bottom:10px}
+    .paper-docbox-title{font-weight:900; font-size:18px; letter-spacing:.6px}
+    .paper-docbox-num{font-weight:900; font-size:20px; margin-top:8px}
+    .paper-docbox-folio{font-weight:800; font-size:12px; color:#334155; margin-top:6px}
+    .paper-bottom{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:14px;
+      margin-top:12px;
+      align-items:start;
+      font-size:12.5px;
+    }
+    .paper-bottom .totals-box{background:#fff}
+
+    .paper-brand{display:flex; gap:10px; align-items:center}
+    .paper-brand img{height:40px; width:auto}
+    .paper h1{margin:0; font-size:22px}
+    .paper small{color:#475569}
+    .paper .grid2{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:14px; margin-top:14px;
+      font-size:12.5px;
+    }
+    .box{
+      border:1px solid #e5e7eb;
+      border-radius:10px;
+      padding:10px 12px;
+    }
+    .box h3{margin:0 0 8px; font-size:12px; color:#0b2b4a; letter-spacing:.2px}
+    .paper-table{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:14px}
+    .paper-table th,.paper-table td{border:1px solid #e5e7eb; padding:8px 8px}
+    .paper-table th{background:#f3f4f6; text-align:left}
+    .paper-table td.num{text-align:right}
+    .paper-totals{display:flex; justify-content:flex-end; margin-top:10px}
+    .paper-totals .box{width:320px}
+    .paper-notes{margin-top:12px; font-size:12.5px}
+
+    /* Client picker */
+    .picker{padding:12px}
+    .picker .tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+    .picker .tools input{flex:1}
+    .picker table{width:100%; border-collapse:collapse; font-size:13px}
+    .picker th,.picker td{border-bottom:1px solid var(--line); padding:9px 10px; text-align:left}
+    .picker th{background:#f2f7ff; color:#0b2b4a; font-weight:800}
+    .picker td.actions{white-space:nowrap}
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      background:#0b1324;
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      display:none;
+      z-index:80;
+    }
+    .toast.show{display:block}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .formgrid{grid-template-columns:1fr}
+      .row{grid-template-columns: 120px 1fr}
+      .rightbox{justify-items:stretch}
+      .actionsbox{justify-content:flex-start}
+      .pillrow{display:none}
+      .paper{transform:scale(.92); transform-origin:top center}
+      .paper-bottom{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      .brand{min-width:auto}
+      .brand .title{display:none}
+      .row{grid-template-columns: 1fr}
+      .row label{margin-top:4px}
+      .detail-head{grid-template-columns: 1fr 80px 120px 80px auto}
+      .paper{transform:scale(.78)}
+    }
+
+    /* Print (PDF) */
+    @media print{
+      body{background:#fff}
+      .topbar,.container,.overlay .modalbar{display:none !important}
+      .overlay{display:block !important; position:static; inset:auto; background:#fff; padding:0}
+      .modal{box-shadow:none; border:none}
+      .paper-wrap{background:#fff; padding:0; max-height:none; overflow:visible}
+      .paper{box-shadow:none; border-radius:0; width:auto; min-height:auto}
+      .paper-inner{padding:18mm}
+      @page { size: Letter; margin: 10mm; }
+    }
+  
+    /* Paper footer pinned to bottom corners */
+    .paper-footer{
+      position:absolute;
+      left:24px;
+      right:24px;
+      bottom:24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+    }
+    .paper-footer .cond-box{width:56%}
+    .paper-footer .totals-box{width:34%}
+    .paper-notes{margin-top:14px; margin-bottom:10px}
+    .paper-brand img{height:56px; width:auto; display:block}
+
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" title="LiftStep">
+      <img src="assets/logo.png" alt="" onerror="this.style.display='none'">
+      <div>
+        <div class="title">LIFTSTEP :: CASA MATRIZ</div>
+        <div style="font-size:12px; opacity:.9" id="topDateLine">—</div>
+      </div>
+    </div>
+
+    <div class="pillrow" aria-hidden="true">
+      <div class="pill" id="pillUF">UF = —</div>
+      <div class="pill" id="pillUSD">USD = —</div>
+      <div class="pill" id="pillEUR">EUR = —</div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="btnNewTop">+ Nueva cotización</button>
+      <div class="pill" id="storagePill">Storage: —</div>
+      <button class="btn ghost" id="btnLogout">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="left">
+        <label class="muted" style="font-weight:700">Fecha:</label>
+        <input class="input" type="date" id="docDate" style="max-width:170px">
+        <button class="btn" id="btnEmitirTab">🧾 Emitir</button>
+        <button class="btn" id="btnHistorialTab">🕘 Historial</button>
+      </div>
+      <div class="right">
+        <span class="badge" id="currentBadge">Cotización —</span>
+        <span class="badge" id="folioBadge">COT-000000</span>
+      </div>
+    </div>
+
+    <!-- EMITIR -->
+    <section class="view active" id="viewEmitir">
+      <div class="grid">
+        <div class="tag">
+          <strong>Tip:</strong> escribe el RUT y sal del campo para autocompletar. O usa la <strong>lupa</strong> para buscar clientes.
+          <span class="smallpill" id="miniQuoteLabel">Cotización 00</span>
+          <span class="smallpill" id="miniFolioLabel">COT-000000</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>📄 Emitir Cotización <span class="sub" id="headerN">N° —</span></div>
+            <div class="muted" style="color:rgba(255,255,255,.9); font-weight:700">IVA <input type="checkbox" id="ivaOn" checked style="transform:translateY(2px)"> <input class="input" id="ivaRate" type="number" min="0" max="100" value="19" style="width:70px; display:inline-block; padding:6px 8px; border-radius:8px; border:none"> %</div>
+          </div>
+          <div class="card-body">
+            <div class="formgrid">
+              <div class="col">
+                <div class="row">
+                  <label>R.U.T</label>
+                  <div class="inline">
+                    <input class="input" id="clientRut" placeholder="99.999.999-9">
+                    <button class="iconbtn" id="btnPickClient" title="Buscar clientes">🔎</button>
+                  </div>
+                </div>
+                <div class="row"><label>Razón Social</label><input class="input" id="clientName"></div>
+                <div class="row"><label>Giro</label><input class="input" id="clientGiro"></div>
+                <div class="row"><label>Dirección</label><input class="input" id="clientAddress"></div>
+                <div class="row"><label>Comuna</label><input class="input" id="clientComuna"></div>
+                <div class="row"><label>Ciudad</label><input class="input" id="clientCity"></div>
+              </div>
+
+              <div class="col">
+                <div class="row"><label>Folio</label><input class="input" id="folio" disabled></div>
+                <div class="row"><label>Fecha Doc</label><input class="input" id="docDate2" type="date"></div>
+                <div class="row"><label>Nombre Contacto</label><input class="input" id="contactName"></div>
+                <div class="row"><label>Correo Electrónico</label><input class="input" id="contactEmail" type="email"></div>
+                <div class="row"><label>Teléfono</label><input class="input" id="contactPhone"></div>
+
+                <div class="row"><label>Fuente Solicitud</label>
+                  <select class="select" id="source">
+                    <option>Cel</option>
+                    <option>E-Mail</option>
+                    <option>OT</option>
+                    <option>RAI</option>
+                    <option>Reunión</option>
+                  </select>
+                </div>
+                <div class="row"><label>Forma de Pago</label>
+                  <select class="select" id="payTerms">
+                    <option>10 días</option>
+                    <option>15 días</option>
+                    <option>30 días</option>
+                    <option>Contado</option>
+                    <option>Contra cheque</option>
+                    <option>Mercado Pago</option>
+                    <option>PAGO ELECTRÓNICO PROVEEDOR</option>
+                  </select>
+                </div>
+                <div class="row"><label>Moneda</label>
+                  <select class="select" id="currency">
+                    <option value="CLP">PESOS (CLP)</option>
+                    <option value="UF">UF</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                  </select>
+                </div>
+                <div class="row"><label>Valores Unitarios</label>
+                  <select class="select" id="unitValues">
+                    <option value="NETO">NETO</option>
+                    <option value="BRUTO">BRUTO</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col rightbox">
+                <div class="row">
+                  <label>Validez</label>
+                  <div class="inline">
+                    <input class="input" id="validDays" type="number" min="0" value="10" style="max-width:120px">
+                    <span class="muted">días</span>
+                  </div>
+                </div>
+                <div class="row">
+                  <label>P. Entrega</label>
+                  <div class="inline">
+                    <input class="input" id="deliveryDays" type="number" min="0" value="10" style="max-width:120px">
+                    <span class="muted">días</span>
+                  </div>
+                </div>
+                <div class="row">
+                  <label>Garantía</label>
+                  <select class="select" id="warranty">
+                    <option>sin garantía</option>
+                    <option>3 meses</option>
+                    <option>6 meses</option>
+                    <option>12 meses</option>
+                  </select>
+                </div>
+
+                <div class="actionsbox" style="margin-top:6px">
+                  <button class="btn" id="btnSaveClient">💾 Guardar Cliente</button>
+                </div>
+                <div class="hint" style="justify-self:stretch">
+                  Si seleccionas UF/USD/EUR, puedes calcular equivalentes después. (Indicadores se agregan en la siguiente versión).
+                </div>
+
+                <div class="actionsbox" style="margin-top:6px">
+                  <button class="btn primary" id="btnSaveQuote">💾 Guardar Cotización</button>
+                  <button class="btn" id="btnPreview">👁 Vista previa</button>
+                  <button class="btn" id="btnClear">🧹 Limpiar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETALLE -->
+        <div class="card">
+          <div class="card-header">
+            <div>📋 DETALLE</div>
+            <div class="muted" style="color:rgba(255,255,255,.9); font-weight:700" id="detailMode">Insertar</div>
+          </div>
+
+          <div class="detail-head">
+            <input class="input" id="itemDesc" placeholder="Descripción (servicio / repuesto)">
+            <input class="input" id="itemQty" type="number" min="0" value="1" placeholder="Cant.">
+            <input class="input" id="itemPrice" type="number" min="0" value="0" placeholder="Precio">
+            <input class="input" id="itemDisc" type="number" min="0" max="100" value="0" placeholder="Desc%">
+            <div style="display:flex; gap:8px; justify-content:flex-end">
+              <button class="btn primary" id="btnAddItem">+ Insertar</button>
+              <button class="btn" id="btnCancelEdit" disabled>Cancelar</button>
+            </div>
+          </div>
+
+          <div style="overflow:auto">
+            <table class="table" id="itemsTable">
+              <thead>
+                <tr>
+                  <th>Descripción</th>
+                  <th class="num">Cant.</th>
+                  <th class="num">Precio</th>
+                  <th class="num">Desc%</th>
+                  <th class="num">SubTotal</th>
+                  <th class="actions">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody">
+                <tr><td class="empty" colspan="6">Sin ítems.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-body">
+            <div class="row" style="grid-template-columns:140px 1fr">
+              <label>Observaciones</label>
+              <textarea class="textarea" id="notes" placeholder="Observaciones..."></textarea>
+            </div>
+
+            <div class="totals-float">
+              <div class="totals">
+                <div class="t-head">Totales</div>
+                <div class="t-body">
+                  <div class="t-row"><span>Sub Total</span><strong id="tSub">0</strong></div>
+                  <div class="t-row"><span>Total Neto</span><strong id="tNeto">0</strong></div>
+                  <div class="t-row"><span>IVA</span><strong id="tIva">0</strong></div>
+                  <div class="hr"></div>
+                  <div class="t-row" style="font-size:14px"><span><strong>TOTAL</strong></span><strong id="tTotal">0</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px; flex-wrap:wrap">
+              <button class="btn" id="btnPreviewBottom">👁 Vista previa</button>
+              <button class="btn primary" id="btnEmitBottom">🧾 Emitir (PDF)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="view" id="viewHistorial">
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <div>🕘 Historial de Cotizaciones</div>
+            <div class="sub" id="histTotal">Total: 0</div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px">
+              <input class="input" id="histSearch" placeholder="Buscar por cliente o número" style="max-width:320px">
+              <button class="btn" id="btnHistReload">↻ Recargar</button>
+              <button class="btn primary" id="btnGoEmit">Ir a Emitir</button>
+            </div>
+            <div style="overflow:auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>N°</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th class="num">Total</th>
+                    <th class="actions">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="histBody">
+                  <tr><td class="empty" colspan="5">No hay cotizaciones guardadas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="muted" style="margin-top:8px">
+              Tip: si guardaste y no ves nada, toca <strong>Recargar</strong>. (En esta versión ya debería salir altiro).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PREVIEW / PDF OVERLAY -->
+  <div class="overlay" id="previewOverlay" aria-hidden="true">
+    <div class="modal">
+      <div class="modalbar">
+        <div class="left">
+          <strong>Vista previa</strong>
+          <span class="badge" id="prevFolio">COT-000000</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn" id="btnClosePreview">✕ Cerrar</button>
+          <button class="btn primary" id="btnPrint">🧾 Emitir PDF (Imprimir)</button>
+        </div>
+      </div>
+
+      <div class="paper-wrap">
+        <div class="paper" id="paper">
+          <div class="paper-inner" id="paperInner">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT PICKER -->
+  <div class="overlay" id="clientOverlay" aria-hidden="true">
+    <div class="modal">
+      <div class="modalbar">
+        <div class="left"><strong>Clientes</strong> <span class="muted" style="color:#cbd5e1">Selecciona para cargar</span></div>
+        <div><button class="btn" id="btnCloseClient">✕ Cerrar</button></div>
+      </div>
+      <div class="picker">
+        <div class="tools">
+          <input class="input" id="clientSearch" placeholder="Buscar por RUT o Razón Social">
+          <button class="btn" id="btnClientNew">+ Nuevo (vaciar)</button>
+        </div>
+        <div style="overflow:auto; max-height:55vh">
+          <table>
+            <thead>
+              <tr>
+                <th>RUT</th>
+                <th>Razón Social</th>
+                <th>Dirección</th>
+                <th class="actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clientBody">
+              <tr><td class="empty" colspan="4">Sin clientes guardados.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="muted" style="margin-top:8px">
+          Guarda un cliente en “Emitir Cotización” con el botón <strong>Guardar Cliente</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">OK</div>
+
+<script>
+(() => {
+  const LS_KEY = 'liftstep.cotizaciones.v1';
+  let LOGO_DATA_URL = null;
+
+  async function loadLogoDataUrl(){
+    try{
+      const res = await fetch('assets/logo.png', {cache:'force-cache'});
+      if(!res.ok) return null;
+      const blob = await res.blob();
+      const dataUrl = await new Promise((resolve,reject)=>{
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(blob);
+      });
+      LOGO_DATA_URL = dataUrl;
+      return dataUrl;
+    }catch(e){
+      return null;
+    }
+  }
+
+
+  const $ = (id) => document.getElementById(id);
+
+  const el = {
+    docDate: $('docDate'),
+    docDate2: $('docDate2'),
+    topDateLine: $('topDateLine'),
+    pillUF: $('pillUF'),
+    pillUSD: $('pillUSD'),
+    pillEUR: $('pillEUR'),
+    storagePill: $('storagePill'),
+
+    btnEmitirTab: $('btnEmitirTab'),
+    btnHistorialTab: $('btnHistorialTab'),
+    viewEmitir: $('viewEmitir'),
+    viewHistorial: $('viewHistorial'),
+
+    currentBadge: $('currentBadge'),
+    folioBadge: $('folioBadge'),
+    miniQuoteLabel: $('miniQuoteLabel'),
+    miniFolioLabel: $('miniFolioLabel'),
+    headerN: $('headerN'),
+    folio: $('folio'),
+
+    clientRut: $('clientRut'),
+    clientName: $('clientName'),
+    clientGiro: $('clientGiro'),
+    clientAddress: $('clientAddress'),
+    clientComuna: $('clientComuna'),
+    clientCity: $('clientCity'),
+
+    contactName: $('contactName'),
+    contactEmail: $('contactEmail'),
+    contactPhone: $('contactPhone'),
+
+    source: $('source'),
+    payTerms: $('payTerms'),
+    currency: $('currency'),
+    unitValues: $('unitValues'),
+    validDays: $('validDays'),
+    deliveryDays: $('deliveryDays'),
+    warranty: $('warranty'),
+
+    ivaOn: $('ivaOn'),
+    ivaRate: $('ivaRate'),
+
+    btnSaveClient: $('btnSaveClient'),
+    btnSaveQuote: $('btnSaveQuote'),
+    btnPreview: $('btnPreview'),
+    btnPreviewBottom: $('btnPreviewBottom'),
+    btnEmitBottom: $('btnEmitBottom'),
+    btnClear: $('btnClear'),
+
+    itemDesc: $('itemDesc'),
+    itemQty: $('itemQty'),
+    itemPrice: $('itemPrice'),
+    itemDisc: $('itemDisc'),
+    btnAddItem: $('btnAddItem'),
+    btnCancelEdit: $('btnCancelEdit'),
+    detailMode: $('detailMode'),
+    itemsBody: $('itemsBody'),
+
+    notes: $('notes'),
+
+    tSub: $('tSub'),
+    tNeto: $('tNeto'),
+    tIva: $('tIva'),
+    tTotal: $('tTotal'),
+
+    // Preview
+    previewOverlay: $('previewOverlay'),
+    prevFolio: $('prevFolio'),
+    paperInner: $('paperInner'),
+    btnClosePreview: $('btnClosePreview'),
+    btnPrint: $('btnPrint'),
+
+    // Client picker
+    btnPickClient: $('btnPickClient'),
+    clientOverlay: $('clientOverlay'),
+    btnCloseClient: $('btnCloseClient'),
+    clientSearch: $('clientSearch'),
+    clientBody: $('clientBody'),
+    btnClientNew: $('btnClientNew'),
+
+    // Historial
+    histTotal: $('histTotal'),
+    histSearch: $('histSearch'),
+    histBody: $('histBody'),
+    btnHistReload: $('btnHistReload'),
+    btnGoEmit: $('btnGoEmit'),
+
+    // Top
+    btnNewTop: $('btnNewTop'),
+    btnLogout: $('btnLogout'),
+
+    toast: $('toast'),
+  };
+
+  const money = (n) => {
+    const val = Number(n || 0);
+    return val.toLocaleString('es-CL');
+  };
+
+  const pad = (n, len=6) => String(n).padStart(len,'0');
+  const folioFromNumber = (n) => `COT-${pad(n,6)}`;
+  const quoteLabel = (n) => `Cotización ${String(n).padStart(2,'0')}`;
+
+  function nowISODate(){
+    const d = new Date();
+    const off = d.getTimezoneOffset();
+    const local = new Date(d.getTime() - off*60*1000);
+    return local.toISOString().slice(0,10);
+  }
+
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.toast.classList.remove('show'), 1800);
+  }
+
+  function safeParse(json, fallback){
+    try { return JSON.parse(json) ?? fallback; } catch { return fallback; }
+  }
+
+  function loadStore(){
+    const raw = localStorage.getItem(LS_KEY);
+    const base = { lastNumber: 0, quotes: [], clients: [], draft: null };
+    if(!raw) return base;
+    const obj = safeParse(raw, base);
+    // normalize
+    obj.lastNumber = Number(obj.lastNumber || 0);
+    obj.quotes = Array.isArray(obj.quotes) ? obj.quotes : [];
+    obj.clients = Array.isArray(obj.clients) ? obj.clients : [];
+    obj.draft = obj.draft || null;
+    return obj;
+  }
+
+  function saveStore(){
+    localStorage.setItem(LS_KEY, JSON.stringify(store));
+    el.storagePill.textContent = `Storage: OK | Guardadas: ${store.quotes.length}`;
+  }
+
+  const store = loadStore();
+
+  // Editing state
+  let editIndex = -1;
+
+  function makeBlankDraft(number){
+    return {
+      number,
+      folio: folioFromNumber(number),
+      date: el.docDate.value || nowISODate(),
+      client: { rut:'', name:'', giro:'', address:'', comuna:'', city:'' },
+      contact: { name:'', email:'', phone:'' },
+      source: 'Cel',
+      payTerms: '10 días',
+      currency: 'CLP',
+      unitValues: 'NETO',
+      validDays: 10,
+      deliveryDays: 10,
+      warranty: 'sin garantía',
+      ivaOn: true,
+      ivaRate: 19,
+      items: [],
+      notes: ''
+    };
+  }
+
+  function ensureDraft(){
+    if(store.draft && store.draft.number){
+      return;
+    }
+    // Create draft with next number but DO NOT advance lastNumber.
+    const next = store.lastNumber + 1;
+    store.draft = makeBlankDraft(next);
+    saveStore();
+  }
+
+  function setDraft(d){
+    store.draft = d;
+    saveStore();
+  }
+
+  function switchView(which){
+    const emit = which === 'emitir';
+    el.viewEmitir.classList.toggle('active', emit);
+    el.viewHistorial.classList.toggle('active', !emit);
+    el.btnEmitirTab.classList.toggle('primary', emit);
+    el.btnHistorialTab.classList.toggle('primary', !emit);
+  }
+
+  function bindDatePickers(){
+    const val = el.docDate.value;
+    el.docDate2.value = val;
+    store.draft.date = val;
+    setDraft(store.draft);
+    renderTopLine();
+    // indicators placeholder
+    el.pillUF.textContent = `UF = —`;
+    el.pillUSD.textContent = `USD = —`;
+    el.pillEUR.textContent = `EUR = —`;
+  }
+
+  function renderTopLine(){
+    const d = el.docDate.value || nowISODate();
+    el.topDateLine.textContent = d.replaceAll('-', ' / ');
+  }
+
+  function renderHeader(){
+    const n = store.draft.number;
+    el.currentBadge.textContent = quoteLabel(n);
+    el.folioBadge.textContent = store.draft.folio;
+    el.miniQuoteLabel.textContent = quoteLabel(n);
+    el.miniFolioLabel.textContent = store.draft.folio;
+    el.headerN.textContent = `N° ${String(n).padStart(2,'0')}`;
+    el.folio.value = store.draft.folio;
+    $('folioBadge').textContent = store.draft.folio;
+  }
+
+  function loadDraftToForm(){
+    const d = store.draft;
+    el.docDate.value = d.date || nowISODate();
+    el.docDate2.value = d.date || nowISODate();
+
+    el.clientRut.value = d.client.rut || '';
+    el.clientName.value = d.client.name || '';
+    el.clientGiro.value = d.client.giro || '';
+    el.clientAddress.value = d.client.address || '';
+    el.clientComuna.value = d.client.comuna || '';
+    el.clientCity.value = d.client.city || '';
+
+    el.contactName.value = d.contact.name || '';
+    el.contactEmail.value = d.contact.email || '';
+    el.contactPhone.value = d.contact.phone || '';
+
+    el.source.value = d.source || 'Cel';
+    el.payTerms.value = d.payTerms || '10 días';
+    el.currency.value = d.currency || 'CLP';
+    el.unitValues.value = d.unitValues || 'NETO';
+
+    el.validDays.value = Number(d.validDays ?? 10);
+    el.deliveryDays.value = Number(d.deliveryDays ?? 10);
+    el.warranty.value = d.warranty || 'sin garantía';
+
+    el.ivaOn.checked = !!d.ivaOn;
+    el.ivaRate.value = Number(d.ivaRate ?? 19);
+
+    el.notes.value = d.notes || '';
+
+    editIndex = -1;
+    el.detailMode.textContent = 'Insertar';
+    el.btnCancelEdit.disabled = true;
+
+    renderHeader();
+    renderItems();
+    recalcTotals();
+    renderTopLine();
+  }
+
+  function readFormToDraft(){
+    const d = store.draft;
+    d.date = el.docDate.value || nowISODate();
+
+    d.client.rut = el.clientRut.value.trim();
+    d.client.name = el.clientName.value.trim();
+    d.client.giro = el.clientGiro.value.trim();
+    d.client.address = el.clientAddress.value.trim();
+    d.client.comuna = el.clientComuna.value.trim();
+    d.client.city = el.clientCity.value.trim();
+
+    d.contact.name = el.contactName.value.trim();
+    d.contact.email = el.contactEmail.value.trim();
+    d.contact.phone = el.contactPhone.value.trim();
+
+    d.source = el.source.value;
+    d.payTerms = el.payTerms.value;
+    d.currency = el.currency.value;
+    d.unitValues = el.unitValues.value;
+
+    d.validDays = Number(el.validDays.value || 0);
+    d.deliveryDays = Number(el.deliveryDays.value || 0);
+    d.warranty = el.warranty.value;
+
+    d.ivaOn = el.ivaOn.checked;
+    d.ivaRate = Number(el.ivaRate.value || 0);
+
+    d.notes = el.notes.value;
+
+    return d;
+  }
+
+  function lineSubtotal(it){
+    const qty = Number(it.qty||0);
+    const price = Number(it.price||0);
+    const disc = Number(it.disc||0);
+    const base = qty * price;
+    const sub = base * (1 - disc/100);
+    return Math.round(sub);
+  }
+
+  function recalcTotals(){
+    const d = store.draft;
+    const sub = d.items.reduce((acc,it)=>acc + lineSubtotal(it), 0);
+    const ivaRate = d.ivaOn ? (Number(d.ivaRate||0)/100) : 0;
+    const iva = Math.round(sub * ivaRate);
+    const total = sub + iva;
+
+    el.tSub.textContent = money(sub);
+    el.tNeto.textContent = money(sub);
+    el.tIva.textContent = money(iva);
+    el.tTotal.textContent = money(total);
+
+    return {sub, iva, total};
+  }
+
+  function renderItems(){
+    const items = store.draft.items || [];
+    if(items.length === 0){
+      el.itemsBody.innerHTML = '<tr><td class="empty" colspan="6">Sin ítems.</td></tr>';
+      return;
+    }
+    el.itemsBody.innerHTML = items.map((it,idx)=>{
+      const sub = lineSubtotal(it);
+      return `
+        <tr>
+          <td>${escapeHtml(it.desc || '')}</td>
+          <td class="num">${money(it.qty)}</td>
+          <td class="num">${money(it.price)}</td>
+          <td class="num">${money(it.disc)}%</td>
+          <td class="num">${money(sub)}</td>
+          <td class="actions">
+            <button class="mini" data-act="edit" data-idx="${idx}">✏️</button>
+            <button class="mini danger" data-act="del" data-idx="${idx}">🗑</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, (c)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function setEditMode(idx){
+    const it = store.draft.items[idx];
+    if(!it) return;
+    editIndex = idx;
+    el.itemDesc.value = it.desc || '';
+    el.itemQty.value = Number(it.qty || 0);
+    el.itemPrice.value = Number(it.price || 0);
+    el.itemDisc.value = Number(it.disc || 0);
+    el.detailMode.textContent = 'Editando ítem';
+    el.btnCancelEdit.disabled = false;
+    el.btnAddItem.textContent = 'Guardar cambio';
+  }
+
+  function clearItemInputs(){
+    el.itemDesc.value = '';
+    el.itemQty.value = 1;
+    el.itemPrice.value = 0;
+    el.itemDisc.value = 0;
+    editIndex = -1;
+    el.detailMode.textContent = 'Insertar';
+    el.btnCancelEdit.disabled = true;
+    el.btnAddItem.textContent = '+ Insertar';
+  }
+
+  function addOrUpdateItem(){
+    const desc = el.itemDesc.value.trim();
+    if(!desc){
+      toast('Escribe una descripción');
+      el.itemDesc.focus();
+      return;
+    }
+    const it = {
+      desc,
+      qty: Number(el.itemQty.value || 0),
+      price: Number(el.itemPrice.value || 0),
+      disc: Number(el.itemDisc.value || 0),
+    };
+    const d = store.draft;
+    if(editIndex >= 0){
+      d.items[editIndex] = it;
+      toast('Ítem actualizado');
+    }else{
+      d.items.push(it);
+      toast('Ítem agregado');
+    }
+    readFormToDraft();
+    setDraft(d);
+    renderItems();
+    recalcTotals();
+    clearItemInputs();
+  }
+
+  function deleteItem(idx){
+    const d = store.draft;
+    d.items.splice(idx,1);
+    setDraft(d);
+    renderItems();
+    recalcTotals();
+    toast('Ítem eliminado');
+    if(editIndex === idx) clearItemInputs();
+  }
+
+  function upsertClientFromForm(){
+    const rut = el.clientRut.value.trim();
+    const name = el.clientName.value.trim();
+    if(!rut || !name){
+      toast('Completa RUT y Razón Social');
+      return;
+    }
+    const c = {
+      rut,
+      name,
+      giro: el.clientGiro.value.trim(),
+      address: el.clientAddress.value.trim(),
+      comuna: el.clientComuna.value.trim(),
+      city: el.clientCity.value.trim(),
+      contactName: el.contactName.value.trim(),
+      email: el.contactEmail.value.trim(),
+      phone: el.contactPhone.value.trim(),
+    };
+    const i = store.clients.findIndex(x => (x.rut || '').toLowerCase() === rut.toLowerCase());
+    if(i >= 0) store.clients[i] = c;
+    else store.clients.unshift(c);
+    saveStore();
+    toast('Cliente guardado');
+  }
+
+  function findClientByRut(rut){
+    const r = (rut||'').trim().toLowerCase();
+    return store.clients.find(x => (x.rut||'').toLowerCase() === r) || null;
+  }
+
+  function autoFillByRut(){
+    const rut = el.clientRut.value.trim();
+    if(!rut) return;
+    const c = findClientByRut(rut);
+    if(!c) return;
+    el.clientName.value = c.name || '';
+    el.clientGiro.value = c.giro || '';
+    el.clientAddress.value = c.address || '';
+    el.clientComuna.value = c.comuna || '';
+    el.clientCity.value = c.city || '';
+    el.contactName.value = c.contactName || '';
+    el.contactEmail.value = c.email || '';
+    el.contactPhone.value = c.phone || '';
+    toast('Cliente cargado');
+  }
+
+  function openClientPicker(){
+    renderClientPicker();
+    el.clientOverlay.classList.add('show');
+  }
+  function closeClientPicker(){
+    el.clientOverlay.classList.remove('show');
+  }
+
+  function renderClientPicker(){
+    const q = (el.clientSearch.value || '').trim().toLowerCase();
+    const list = store.clients.filter(c => {
+      const hay = `${c.rut} ${c.name} ${c.address}`.toLowerCase();
+      return !q || hay.includes(q);
+    });
+    if(list.length === 0){
+      el.clientBody.innerHTML = '<tr><td class="empty" colspan="4">Sin clientes guardados.</td></tr>';
+      return;
+    }
+    el.clientBody.innerHTML = list.map((c,idx)=>`
+      <tr>
+        <td>${escapeHtml(c.rut||'')}</td>
+        <td>${escapeHtml(c.name||'')}</td>
+        <td>${escapeHtml(c.address||'')}</td>
+        <td class="actions">
+          <button class="mini primary" data-pick="${idx}">Usar</button>
+        </td>
+      </tr>
+    `).join('');
+
+    // Map pick index back to filtered list
+    el.clientBody.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.getAttribute('data-pick'));
+        const picked = list[i];
+        if(!picked) return;
+        el.clientRut.value = picked.rut || '';
+        el.clientName.value = picked.name || '';
+        el.clientGiro.value = picked.giro || '';
+        el.clientAddress.value = picked.address || '';
+        el.clientComuna.value = picked.comuna || '';
+        el.clientCity.value = picked.city || '';
+        el.contactName.value = picked.contactName || '';
+        el.contactEmail.value = picked.email || '';
+        el.contactPhone.value = picked.phone || '';
+        // persist to draft
+        readFormToDraft();
+        setDraft(store.draft);
+        closeClientPicker();
+        toast('Cliente seleccionado');
+      });
+    });
+  }
+
+  function saveQuote(){
+    const d = readFormToDraft();
+    // Basic validation
+    if(!d.client.rut || !d.client.name){
+      toast('Completa RUT y Razón Social');
+      return;
+    }
+    // Ensure totals computed
+    const totals = recalcTotals();
+    const record = {
+      ...structuredClone(d),
+      totals,
+      savedAt: new Date().toISOString(),
+    };
+
+    const idx = store.quotes.findIndex(q => q.folio === record.folio);
+    if(idx >= 0) store.quotes[idx] = record;
+    else store.quotes.unshift(record);
+
+    // Update lastNumber to saved number if needed
+    if(record.number > store.lastNumber) store.lastNumber = record.number;
+
+    saveStore();
+    toast('Cotización guardada');
+    renderHistorial();
+  }
+
+  function renderHistorial(){
+    const q = (el.histSearch.value || '').trim().toLowerCase();
+    const list = store.quotes.filter(x => {
+      const hay = `${x.folio} ${x.client?.name||''} ${x.client?.rut||''}`.toLowerCase();
+      return !q || hay.includes(q);
+    });
+
+    el.histTotal.textContent = `Total: ${list.length}`;
+
+    if(list.length === 0){
+      el.histBody.innerHTML = '<tr><td class="empty" colspan="5">No hay cotizaciones guardadas.</td></tr>';
+      return;
+    }
+
+    el.histBody.innerHTML = list.map((x)=>`
+      <tr>
+        <td><strong>${escapeHtml(String(x.number).padStart(2,'0'))}</strong><div class="muted" style="font-size:12px">${escapeHtml(x.folio)}</div></td>
+        <td>${escapeHtml((x.date||'').split('-').reverse().join('-'))}</td>
+        <td>
+          <div><strong>${escapeHtml(x.client?.name||'—')}</strong></div>
+          <div class="muted" style="font-size:12px">${escapeHtml(x.client?.rut||'')}</div>
+        </td>
+        <td class="num"><strong>${money(x.totals?.total||0)}</strong></td>
+        <td class="actions">
+          <button class="mini" data-act="open" data-folio="${escapeHtml(x.folio)}">👁</button>
+          <button class="mini" data-act="edit" data-folio="${escapeHtml(x.folio)}">✏️</button>
+          <button class="mini" data-act="pdf" data-folio="${escapeHtml(x.folio)}">🧾</button>
+          <button class="mini danger" data-act="del" data-folio="${escapeHtml(x.folio)}">🗑</button>
+        </td>
+      </tr>
+    `).join('');
+
+    el.histBody.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-act');
+        const folio = btn.getAttribute('data-folio');
+        const rec = store.quotes.find(q => q.folio === folio);
+        if(!rec) return toast('No encontrado');
+
+        if(act === 'open'){
+          openPreview(rec);
+        }else if(act === 'pdf'){
+          openPreview(rec);
+          setTimeout(()=>window.print(), 150);
+        }else if(act === 'edit'){
+          // Load into draft without changing number
+          setDraft(structuredClone(rec));
+          loadDraftToForm();
+          switchView('emitir');
+          toast('Cotización cargada para editar');
+        }else if(act === 'del'){
+          store.quotes = store.quotes.filter(q => q.folio !== folio);
+          saveStore();
+          renderHistorial();
+          toast('Eliminada');
+        }
+      });
+    });
+  }
+
+  function openPreview(record){
+    const r = record ? structuredClone(record) : structuredClone(readFormToDraft());
+    const totals = record?.totals || recalcTotals();
+
+    el.prevFolio.textContent = r.folio;
+
+    const date = (r.date || '').split('-').reverse().join('-');
+
+    const client = r.client || {};
+    const contact = r.contact || {};
+    const ivaText = r.ivaOn ? `IVA: ${Number(r.ivaRate||0)}%` : 'IVA: Exento';
+
+    const rows = (r.items || []).length
+      ? r.items.map(it => `
+          <tr>
+            <td>${escapeHtml(it.desc||'')}</td>
+            <td class="num">${money(it.qty)}</td>
+            <td class="num">${money(it.price)}</td>
+            <td class="num">${money(it.disc)}%</td>
+            <td class="num">${money(lineSubtotal(it))}</td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="5">Sin ítems</td></tr>`;
+
+    el.paperInner.innerHTML = `
+      <div class="paper-top">
+        <div class="paper-brand">
+          <img class="paper-logo" src="${LOGO_DATA_URL || 'assets/logo.png'}" alt=""
+               onerror="this.onerror=null;this.src='./assets/logo.png';this.onerror=function(){this.onerror=null;this.src='logo.png';};">
+          <div>
+            <div style="font-weight:900">LIFTSTEP :: CASA MATRIZ</div>
+            <small>Ten la mejor experiencia</small>
+            <div style="margin-top:8px; font-size:12px; color:#475569">
+              <strong>Fecha:</strong> ${escapeHtml(date || '—')}
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-docbox">
+          <div class="paper-docbox-rut">R.U.T.: 77.825.797-1</div>
+          <div class="paper-docbox-title">COTIZACIÓN</div>
+          <div class="paper-docbox-num">N° ${escapeHtml(String(r.number || '').padStart(2,'0'))}</div>
+          <div class="paper-docbox-folio">${escapeHtml(r.folio)}</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>Cliente</h3>
+          <div><strong>RUT:</strong> ${escapeHtml(client.rut||'—')}</div>
+          <div><strong>Razón Social:</strong> ${escapeHtml(client.name||'—')}</div>
+          <div><strong>Giro:</strong> ${escapeHtml(client.giro||'—')}</div>
+          <div><strong>Dirección:</strong> ${escapeHtml(client.address||'—')}</div>
+          <div><strong>Comuna/Ciudad:</strong> ${escapeHtml((client.comuna||'—') + ' / ' + (client.city||'—'))}</div>
+        </div>
+        <div class="box">
+          <h3>Contacto</h3>
+          <div><strong>Nombre:</strong> ${escapeHtml(contact.name||'—')}</div>
+          <div><strong>Email:</strong> ${escapeHtml(contact.email||'—')}</div>
+          <div><strong>Teléfono:</strong> ${escapeHtml(contact.phone||'—')}</div>
+          <div style="margin-top:6px"><strong>Moneda:</strong> ${escapeHtml(r.currency||'CLP')} &nbsp;|&nbsp; <strong>Valores unitarios:</strong> ${escapeHtml(r.unitValues||'NETO')}</div>
+          <div><strong>${ivaText}</strong></div>
+        </div>
+      </div>
+
+      <table class="paper-table">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th class="num">Cant.</th>
+            <th class="num">P. Unit</th>
+            <th class="num">Desc%</th>
+            <th class="num">SubTotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+
+      
+      <div class="paper-notes">
+        <strong>Observaciones:</strong>
+        <div style="white-space:pre-wrap; margin-top:6px">${escapeHtml(r.notes || '—')}</div>
+      </div>
+
+      <div class="paper-footer">
+        <div class="box cond-box">
+          <h3>Condiciones comerciales</h3>
+          <div><strong>Validez de oferta:</strong> ${escapeHtml(String(r.validDays||0))} días</div>
+          <div><strong>Plazo de entrega:</strong> ${escapeHtml(String(r.deliveryDays||0))} días</div>
+          <div><strong>Garantía:</strong> ${escapeHtml(String(r.warranty||'—'))}</div>
+          <div><strong>Forma de pago:</strong> ${escapeHtml(String(r.payTerms||'—'))}</div>
+          <div><strong>Fuente solicitud:</strong> ${escapeHtml(String(r.source||'—'))}</div>
+        </div>
+
+        <div class="box totals-box">
+          <div style="display:flex; justify-content:space-between"><span>Sub Total</span><strong>${money(totals.sub)}</strong></div>
+          <div style="display:flex; justify-content:space-between"><span>Total Neto</span><strong>${money(totals.sub)}</strong></div>
+          <div style="display:flex; justify-content:space-between"><span>IVA</span><strong>${money(totals.iva)}</strong></div>
+          <div style="height:1px; background:#e5e7eb; margin:8px 0"></div>
+          <div style="display:flex; justify-content:space-between; font-size:14px"><span><strong>TOTAL</strong></span><strong>${money(totals.total)}</strong></div>
+        </div>
+      </div>
+</div>
+
+      `;
+
+    el.previewOverlay.classList.add('show');
+    el.previewOverlay.setAttribute('aria-hidden','false');
+  }
+
+  function closePreview(){
+    el.previewOverlay.classList.remove('show');
+    el.previewOverlay.setAttribute('aria-hidden','true');
+  }
+
+  function clearFormOnly(){
+    // keep number & folio, clear fields + items
+    const n = store.draft.number;
+    const f = store.draft.folio;
+    const d = makeBlankDraft(n);
+    d.folio = f;
+    setDraft(d);
+    loadDraftToForm();
+    toast('Formulario limpiado');
+  }
+
+  function newQuote(){
+    // Advance lastNumber only when creating a new quote
+    // commit current draft number if it is next in line
+    if(store.draft?.number && store.draft.number > store.lastNumber){
+      store.lastNumber = store.draft.number;
+    }
+    const next = store.lastNumber + 1;
+    store.draft = makeBlankDraft(next);
+    saveStore();
+    loadDraftToForm();
+    switchView('emitir');
+    toast(`Nueva ${quoteLabel(next)}`);
+  }
+
+  // Events
+  function attachEvents(){
+    el.btnEmitirTab.addEventListener('click', ()=>switchView('emitir'));
+    el.btnHistorialTab.addEventListener('click', ()=>{
+      switchView('historial');
+      renderHistorial();
+    });
+
+    el.docDate.addEventListener('change', () => {
+      el.docDate2.value = el.docDate.value;
+      bindDatePickers();
+    });
+    el.docDate2.addEventListener('change', () => {
+      el.docDate.value = el.docDate2.value;
+      bindDatePickers();
+    });
+
+    // Persist on changes
+    const persistOn = [
+      el.clientRut, el.clientName, el.clientGiro, el.clientAddress, el.clientComuna, el.clientCity,
+      el.contactName, el.contactEmail, el.contactPhone,
+      el.source, el.payTerms, el.currency, el.unitValues,
+      el.validDays, el.deliveryDays, el.warranty,
+      el.ivaOn, el.ivaRate,
+      el.notes
+    ];
+    persistOn.forEach(node => {
+      node.addEventListener('input', () => { readFormToDraft(); setDraft(store.draft); recalcTotals(); });
+      node.addEventListener('change', () => { readFormToDraft(); setDraft(store.draft); recalcTotals(); });
+    });
+
+    el.clientRut.addEventListener('blur', () => {
+      autoFillByRut();
+      readFormToDraft(); setDraft(store.draft);
+    });
+
+    el.btnPickClient.addEventListener('click', openClientPicker);
+    el.btnCloseClient.addEventListener('click', closeClientPicker);
+    el.clientOverlay.addEventListener('click', (e)=>{ if(e.target === el.clientOverlay) closeClientPicker(); });
+    el.clientSearch.addEventListener('input', renderClientPicker);
+    el.btnClientNew.addEventListener('click', ()=>{
+      el.clientRut.value=''; el.clientName.value=''; el.clientGiro.value=''; el.clientAddress.value=''; el.clientComuna.value=''; el.clientCity.value='';
+      el.contactName.value=''; el.contactEmail.value=''; el.contactPhone.value='';
+      readFormToDraft(); setDraft(store.draft);
+      toast('Formulario cliente vacío');
+    });
+
+    el.btnSaveClient.addEventListener('click', upsertClientFromForm);
+
+    el.btnSaveQuote.addEventListener('click', saveQuote);
+    el.btnPreview.addEventListener('click', ()=>openPreview(null));
+    el.btnPreviewBottom.addEventListener('click', ()=>openPreview(null));
+    el.btnEmitBottom.addEventListener('click', ()=>{
+      openPreview(null);
+      // iOS friendly: print overlay
+      setTimeout(()=>window.print(), 150);
+    });
+    el.btnClear.addEventListener('click', clearFormOnly);
+
+    el.btnClosePreview.addEventListener('click', closePreview);
+    el.previewOverlay.addEventListener('click', (e)=>{ if(e.target === el.previewOverlay) closePreview(); });
+    el.btnPrint.addEventListener('click', ()=>window.print());
+
+    el.btnAddItem.addEventListener('click', addOrUpdateItem);
+    el.btnCancelEdit.addEventListener('click', ()=>{
+      clearItemInputs();
+      toast('Edición cancelada');
+    });
+
+    $('itemsTable').addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-act]');
+      if(!btn) return;
+      const act = btn.getAttribute('data-act');
+      const idx = Number(btn.getAttribute('data-idx'));
+      if(act === 'edit') setEditMode(idx);
+      if(act === 'del') deleteItem(idx);
+    });
+
+    el.btnHistReload.addEventListener('click', renderHistorial);
+    el.histSearch.addEventListener('input', renderHistorial);
+    el.btnGoEmit.addEventListener('click', ()=>switchView('emitir'));
+
+    el.btnNewTop.addEventListener('click', newQuote);
+
+    el.btnLogout.addEventListener('click', ()=>{
+      // Fake logout: just go to emitir
+      switchView('emitir');
+      toast('Listo');
+    });
+  }
+
+  async function init(){
+    await loadLogoDataUrl();
+
+    // Seed date
+    if(!el.docDate.value) el.docDate.value = nowISODate();
+    el.docDate2.value = el.docDate.value;
+
+    ensureDraft();
+    loadDraftToForm();
+    saveStore();
+    attachEvents();
+    renderHistorial();
+    el.storagePill.textContent = `Storage: OK | Guardadas: ${store.quotes.length}`;
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
